@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+  color: #222;
+  transition: 0.3s;
+}
+
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 15px;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  padding: 5px 10px;
+  transition: 0.2s;
+}
+
+.menu a:hover {
+  background: orange;
+  color: white;
+}
+
+.menu a:active {
+  transform: scale(0.95);
+}
+
+
+.card {
+  background: white;
+  width: 250px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card img {
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.title {
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: orange;
+  transition: 0.3s;
+}
+
+.title:hover::after {
+  width: 100%;
+}
+
+
+.skills {
+  list-style: none;
+  width: fit-content;
+  margin: 20px auto;
+}
+
+.skills li {
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin: 5px 0;
+}
+
+.skills li:nth-child(odd) {
+  background: orange;
+  color: white;
+}
+
+.skills li:nth-child(even) {
+  background: #333;
+  color: white;
+}
+
+.skills li:last-child {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+#theme {
+  display: none;
+}
+
+.toggle {
+  width: 40px;
+  height: 20px;
+  background: gray;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.3s;
+}
+
+#theme:checked + .toggle {
+  background: #222;
+}
+
+#theme:checked + .toggle::after {
+  left: 22px;
+}
+
+
+#theme:checked ~ body {
+  background: #222;
+  color: white;
+}
+
+
+.follow {
+  display: block;
+  margin: 30px auto;
+  background: orange;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 20px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+}
+
+.follow:hover::after {
+  content: "Follow me";
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  opacity: 1;
+}
+
+.follow:active {
+  transform: scale(0.95);
+}
